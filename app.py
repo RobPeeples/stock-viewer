@@ -68,14 +68,14 @@ with st.sidebar:
     period = st.selectbox(
         "Time Period",
         options=["1d", "5d", "1mo", "3mo", "6mo", "1y", "2y", "5y"],
-        index=4,
+        index=0,
         format_func=lambda x: {
             "1d": "Today (Live)", "5d": "5 Days", "1mo": "1 Month",
             "3mo": "3 Months", "6mo": "6 Months", "1y": "1 Year",
             "2y": "2 Years", "5y": "5 Years",
         }[x],
     )
-    chart_type = st.radio("Chart Type", ["Line", "Candlestick"])
+    chart_type = st.radio("Chart Type", ["Candlestick", "Line"])
     show_volume = st.checkbox("Show Volume", value=True)
 
     st.divider()
