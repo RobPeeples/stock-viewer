@@ -103,7 +103,8 @@ with chart_tab:
         with st.spinner(f"Loading {ticker}..."):
             stock = yf.Ticker(ticker)
             hist_interval = "1m" if period == "1d" else "1d"
-            hist = stock.history(period=period, interval=hist_interval)
+            hist_period = "7d" if period == "1d" else period
+            hist = stock.history(period=hist_period, interval=hist_interval)
             info = stock.info
 
         if hist.empty:
@@ -192,6 +193,12 @@ with chart_tab:
             fig.update_yaxes(title_text="Price (USD)", row=1, col=1)
             if show_volume:
                 fig.update_yaxes(title_text="Volume", row=2, col=1)
+
+            if period == "1d" and not hist.empty:
+                last_date = hist.index[-1].date()
+                today_data = hist[hist.index.date == last_date]
+                if not today_data.empty:
+                    fig.update_xaxes(range=[today_data.index[0], today_data.index[-1]])
 
             st.plotly_chart(fig, use_container_width=True)
 
